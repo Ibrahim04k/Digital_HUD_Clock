@@ -8,11 +8,14 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
+import java.util.Locale;
+
 /**
  * Interactive screen for dragging the HUD clock anywhere on screen and adjusting its style.
  */
 public class ClockConfigScreen extends Screen {
-	private static final int PREVIEW_HIT_PADDING = 6;
+	private static final int PREVIEW_HIT_PADDING = 8;
+	private static final int CENTER_GUIDE_THRESHOLD_PX = 3;
 	private static final long PREVIEW_DAY_TICKS = 3000L;    // 9:00 AM
 	private static final long PREVIEW_NIGHT_TICKS = 14000L; // 8:00 PM
 
@@ -40,7 +43,7 @@ public class ClockConfigScreen extends Screen {
 		}
 
 		int centerX = this.width / 2;
-		int startY = Math.max(56, this.height / 2 - 44);
+		int startY = Math.max(56, this.height / 2 - 36);
 		int btnWidth = 140;
 		int btnHeight = 20;
 		int gap = 6;
@@ -73,29 +76,7 @@ public class ClockConfigScreen extends Screen {
 			}).bounds(centerX + gap / 2, startY + 24, btnWidth, btnHeight).build()
 		);
 
-		int presetY = startY + 52;
-		int smallW = 68;
-		int totalRowW = smallW * 4 + gap * 3;
-		int rowStartX = centerX - totalRowW / 2;
-
-		this.addRenderableWidget(
-			Button.builder(Component.translatable("screen.hudclock.pos.top_left"), btn -> setPresetPosition(0.015, 0.02))
-				.bounds(rowStartX, presetY, smallW, btnHeight).build()
-		);
-		this.addRenderableWidget(
-			Button.builder(Component.translatable("screen.hudclock.pos.top_center"), btn -> setPresetPosition(0.5, 0.02))
-				.bounds(rowStartX + (smallW + gap), presetY, smallW, btnHeight).build()
-		);
-		this.addRenderableWidget(
-			Button.builder(Component.translatable("screen.hudclock.pos.top_right"), btn -> setPresetPosition(0.985, 0.02))
-				.bounds(rowStartX + (smallW + gap) * 2, presetY, smallW, btnHeight).build()
-		);
-		this.addRenderableWidget(
-			Button.builder(Component.translatable("screen.hudclock.pos.bottom_left"), btn -> setPresetPosition(0.015, 0.96))
-				.bounds(rowStartX + (smallW + gap) * 3, presetY, smallW, btnHeight).build()
-		);
-
-		int bottomY = startY + 80;
+		int bottomY = startY + 52;
 		this.addRenderableWidget(
 			Button.builder(Component.translatable("screen.hudclock.reset"), btn -> {
 				config.resetPositionAndStyle();
@@ -106,11 +87,6 @@ public class ClockConfigScreen extends Screen {
 			Button.builder(Component.translatable("gui.done"), btn -> this.onClose())
 				.bounds(centerX + gap / 2, bottomY, btnWidth, btnHeight).build()
 		);
-	}
-
-	private void setPresetPosition(double xRatio, double yRatio) {
-		config.xRatio = xRatio;
-		config.yRatio = yRatio;
 	}
 
 	private void refreshButtonLabels() {
@@ -129,7 +105,7 @@ public class ClockConfigScreen extends Screen {
 	}
 
 	private Component getScaleLabel() {
-		return Component.translatable("screen.hudclock.scale", String.format("%.2fx", config.scale));
+		return Component.translatable("screen.hudclock.scale", String.format(Locale.ROOT, "%.2fx", config.scale));
 	}
 
 	private Component getColorLabel() {
@@ -148,7 +124,7 @@ public class ClockConfigScreen extends Screen {
 		graphics.fill(0, 0, this.width, this.height, 0x66000000);
 
 		int centerX = this.width / 2;
-		int headerY = Math.max(24, this.height / 2 - 74);
+		int headerY = Math.max(24, this.height / 2 - 66);
 		graphics.centeredText(this.font, this.title, centerX, headerY, 0xFFFFFFFF);
 		graphics.centeredText(this.font, Component.translatable("screen.hudclock.hint"), centerX, headerY + 12, 0xFFD0D0D0);
 
@@ -160,17 +136,30 @@ public class ClockConfigScreen extends Screen {
 		int clockW = ClockRenderer.getScaledWidth(this.font, previewText, config.scale);
 		int clockH = ClockRenderer.getScaledHeight(this.font, config.scale);
 
+		if (this.draggingClock) {
+			int clockCenterX = clockX + clockW / 2;
+			int clockCenterY = clockY + clockH / 2;
+			if (Math.abs(clockCenterX - this.width / 2) <= CENTER_GUIDE_THRESHOLD_PX) {
+				graphics.fill(this.width / 2, 0, this.width / 2 + 1, this.height, 0x5555FF55);
+			}
+			if (Math.abs(clockCenterY - this.height / 2) <= CENTER_GUIDE_THRESHOLD_PX) {
+				graphics.fill(0, this.height / 2, this.width, this.height / 2 + 1, 0x5555FF55);
+			}
+		}
+
 		boolean hovered = isInsidePreview(mouseX, mouseY, clockX, clockY, clockW, clockH);
-		int boxX1 = clockX - 3;
-		int boxY1 = clockY - 3;
-		int boxX2 = clockX + clockW + 3;
-		int boxY2 = clockY + clockH + 3;
+		int boxX1 = clockX - 4;
+		int boxY1 = clockY - 4;
+		int boxX2 = clockX + clockW + 4;
+		int boxY2 = clockY + clockH + 4;
 
 		if (draggingClock || hovered) {
-			graphics.fill(boxX1, boxY1, boxX2, boxY2, 0x44000000);
-			graphics.outline(boxX1, boxY1, boxX2 - boxX1, boxY2 - boxY1, draggingClock ? 0xFF55FF55 : 0xCCFFFFFF);
+			int borderColor = draggingClock ? 0xFF55FF55 : 0xFFFFFFFF;
+			graphics.fill(boxX1, boxY1, boxX2, boxY2, 0x55000000);
+			graphics.outline(boxX1, boxY1, boxX2 - boxX1, boxY2 - boxY1, borderColor);
 		} else {
-			graphics.outline(boxX1, boxY1, boxX2 - boxX1, boxY2 - boxY1, 0x66FFFFFF);
+			graphics.fill(boxX1, boxY1, boxX2, boxY2, 0x28000000);
+			graphics.outline(boxX1, boxY1, boxX2 - boxX1, boxY2 - boxY1, 0x88FFFFFF);
 		}
 
 		ClockRenderer.renderClock(
@@ -183,6 +172,14 @@ public class ClockConfigScreen extends Screen {
 			previewNightMode,
 			config.getNightBlueColor()
 		);
+
+		if (draggingClock) {
+			String coords = clockX + ", " + clockY;
+			int coordsW = this.font.width(coords);
+			int labelX = Math.clamp(clockX, 4, Math.max(4, this.width - coordsW - 4));
+			int labelY = (boxY2 + 12 <= this.height) ? (boxY2 + 3) : Math.max(4, boxY1 - 11);
+			graphics.text(this.font, coords, labelX, labelY, 0xFFAAFFAA, true);
+		}
 	}
 
 	private static boolean isInsidePreview(double mouseX, double mouseY, int clockX, int clockY, int clockW, int clockH) {
@@ -203,6 +200,7 @@ public class ClockConfigScreen extends Screen {
 
 			if (isInsidePreview(event.x(), event.y(), clockX, clockY, clockW, clockH)) {
 				this.draggingClock = true;
+				this.setDragging(true);
 				this.dragOffsetX = event.x() - clockX;
 				this.dragOffsetY = event.y() - clockY;
 				return true;
@@ -227,6 +225,7 @@ public class ClockConfigScreen extends Screen {
 	public boolean mouseReleased(MouseButtonEvent event) {
 		if (this.draggingClock && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			this.draggingClock = false;
+			this.setDragging(false);
 			config.save();
 			return true;
 		}
@@ -252,6 +251,14 @@ public class ClockConfigScreen extends Screen {
 		int y = ClockRenderer.computeY(config, this.height, this.font) + dy;
 		ClockRenderer.updateRatiosFromPixels(config, x, y, this.width, this.height, this.font, previewText);
 		return true;
+	}
+
+	@Override
+	public void removed() {
+		this.draggingClock = false;
+		this.setDragging(false);
+		config.save();
+		super.removed();
 	}
 
 	@Override
