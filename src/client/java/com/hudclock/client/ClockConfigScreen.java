@@ -20,6 +20,7 @@ public class ClockConfigScreen extends Screen {
 	private static final long PREVIEW_NIGHT_TICKS = 14000L; // 8:00 PM
 
 	private final ClockConfig config;
+	private final Screen parent;
 	private boolean previewNightMode;
 	private boolean draggingClock;
 	private double dragOffsetX;
@@ -31,8 +32,13 @@ public class ClockConfigScreen extends Screen {
 	private Button colorButton;
 
 	public ClockConfigScreen(ClockConfig config) {
+		this(config, null);
+	}
+
+	public ClockConfigScreen(ClockConfig config, Screen parent) {
 		super(Component.translatable("screen.hudclock.title"));
 		this.config = config;
+		this.parent = parent;
 		this.previewNightMode = false;
 	}
 
@@ -120,15 +126,22 @@ public class ClockConfigScreen extends Screen {
 	}
 
 	@Override
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+		if (this.minecraft != null && this.minecraft.level != null) {
+			graphics.fill(0, 0, this.width, this.height, 0x66000000);
+		} else {
+			super.extractBackground(graphics, mouseX, mouseY, partialTick);
+		}
+	}
+
+	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		graphics.fill(0, 0, this.width, this.height, 0x66000000);
+		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
 		int centerX = this.width / 2;
 		int headerY = Math.max(24, this.height / 2 - 66);
 		graphics.centeredText(this.font, this.title, centerX, headerY, 0xFFFFFFFF);
 		graphics.centeredText(this.font, Component.translatable("screen.hudclock.hint"), centerX, headerY + 12, 0xFFD0D0D0);
-
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
 		String previewText = getPreviewClockText();
 		int clockX = ClockRenderer.computeX(config, this.width, this.font, previewText);
@@ -264,6 +277,10 @@ public class ClockConfigScreen extends Screen {
 	@Override
 	public void onClose() {
 		config.save();
+		if (this.parent != null && this.minecraft != null) {
+			this.minecraft.gui.setScreen(this.parent);
+			return;
+		}
 		super.onClose();
 	}
 

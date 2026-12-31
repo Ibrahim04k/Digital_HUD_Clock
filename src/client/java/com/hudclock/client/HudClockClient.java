@@ -24,6 +24,13 @@ public class HudClockClient implements ClientModInitializer {
 	private static KeyMapping openConfigKey;
 	private static boolean openConfigRequested;
 
+	public static ClockConfig getConfig() {
+		if (config == null) {
+			config = ClockConfig.load();
+		}
+		return config;
+	}
+
 	@Override
 	public void onInitializeClient() {
 		config = ClockConfig.load();
