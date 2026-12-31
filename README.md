@@ -130,6 +130,13 @@ Compiled JARs are output to `build/libs/` (`hudclock-<version>.jar` and `hudcloc
 
 ---
 
+## Credits
+
+- **Author**: Ibrahim
+- **Logo / Icon Art**: [protonius2](https://www.pixilart.com/protonius2)
+
+---
+
 ## License
 
 Available under the [MIT](LICENSE) license.
