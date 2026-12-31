@@ -1,0 +1,20 @@
+{
+  "key.category.hudclock.category": "ساعة الشاشة الرقمية",
+  "key.hudclock.open_config": "تغيير مكان وإعدادات الساعة",
+  "screen.hudclock.title": "إعدادات ساعة الشاشة الرقمية",
+  "screen.hudclock.hint": "اسحب الساعة بالماوس لأي مكان على الشاشة (أو بالأسهم) لتغيير مكانها",
+  "screen.hudclock.enabled.on": "الساعة: مفعّلة",
+  "screen.hudclock.enabled.off": "الساعة: مخفية",
+  "screen.hudclock.preview.day": "المعاينة: نهار",
+  "screen.hudclock.preview.night": "المعاينة: ليل (وقت النوم)",
+  "screen.hudclock.scale": "الحجم: %s",
+  "screen.hudclock.color": "درجة الأزرق: %s",
+  "screen.hudclock.color.classic": "أزرق الليل",
+  "screen.hudclock.color.midnight": "منتصف الليل",
+  "screen.hudclock.color.bright": "أزرق فاتح",
+  "screen.hudclock.pos.top_left": "أعلى يسار",
+  "screen.hudclock.pos.top_center": "أعلى وسط",
+  "screen.hudclock.pos.top_right": "أعلى يمين",
+  "screen.hudclock.pos.bottom_left": "أسفل يسار",
+  "screen.hudclock.reset": "إعادة ضبط"
+}

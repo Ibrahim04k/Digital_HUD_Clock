@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "hudclock",
+	"version": "${version}",
+	"name": "Digital HUD Clock",
+	"description": "Displays the in-game time on screen in 12-hour digital format using the Minecraft font, with customizable position and night/sleep highlight.",
+	"authors": [
+		"Ibrahim"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/hudclock/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.hudclock.client.HudClockClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

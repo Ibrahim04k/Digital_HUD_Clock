@@ -1,0 +1,20 @@
+{
+  "key.category.hudclock.category": "Digital HUD Clock",
+  "key.hudclock.open_config": "Move / Configure Clock",
+  "screen.hudclock.title": "Digital HUD Clock Settings",
+  "screen.hudclock.hint": "Drag the clock anywhere on screen (or use arrow keys) to move it",
+  "screen.hudclock.enabled.on": "Clock: ON",
+  "screen.hudclock.enabled.off": "Clock: OFF",
+  "screen.hudclock.preview.day": "Preview: Day",
+  "screen.hudclock.preview.night": "Preview: Night (Sleep)",
+  "screen.hudclock.scale": "Size: %s",
+  "screen.hudclock.color": "Night Blue: %s",
+  "screen.hudclock.color.classic": "Classic",
+  "screen.hudclock.color.midnight": "Midnight",
+  "screen.hudclock.color.bright": "Bright",
+  "screen.hudclock.pos.top_left": "Top Left",
+  "screen.hudclock.pos.top_center": "Top Mid",
+  "screen.hudclock.pos.top_right": "Top Right",
+  "screen.hudclock.pos.bottom_left": "Bot Left",
+  "screen.hudclock.reset": "Reset"
+}
