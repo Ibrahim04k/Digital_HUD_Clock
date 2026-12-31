@@ -132,4 +132,4 @@ Compiled JARs are output to `build/libs/` (`hudclock-<version>.jar` and `hudcloc
 
 ## License
 
-Available under the [CC0-1.0](LICENSE) license.
+Available under the [MIT](LICENSE) license.
