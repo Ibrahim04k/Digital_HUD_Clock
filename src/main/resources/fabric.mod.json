@@ -7,6 +7,14 @@
 	"authors": [
 		"Ibrahim"
 	],
+	"contributors": [
+		{
+			"name": "protonius2 (Logo Art)",
+			"contact": {
+				"homepage": "https://www.pixilart.com/protonius2"
+			}
+		}
+	],
 	"license": "MIT",
 	"icon": "assets/hudclock/icon.png",
 	"environment": "client",
