@@ -126,18 +126,20 @@ public class ClockConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		if (this.minecraft != null && this.minecraft.level != null) {
 			graphics.fill(0, 0, this.width, this.height, 0x66000000);
 		} else {
-			super.extractBackground(graphics, mouseX, mouseY, partialTick);
+			super.extractBackground(graphics);
 		}
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		int centerX = this.width / 2;
 		int headerY = Math.max(24, this.height / 2 - 66);
 		graphics.centeredText(this.font, this.title, centerX, headerY, 0xFFFFFFFF);
